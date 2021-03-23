@@ -1,0 +1,43 @@
+﻿@typeparam TItem 
+
+@if (ListOfItems == null)
+{
+    @if (NullList != null)
+    {
+        @NullList
+    }
+    else
+    {
+        <img src="https://wpamelia.com/wp-content/uploads/2018/11/ezgif-2-6d0b072c3d3f.gif" height="200" />
+    }
+}
+else
+{
+    if (ListOfItems.Count == 0)
+    {
+        if (EmptyList != null)
+        {
+            @EmptyList
+        }
+        else
+        {
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt4JUUYGbQVSYydzwVC9Rx1j6BcMY9shkYgQ&usqp=CAU" height="200" />
+        }
+    }
+    else
+    {
+        @foreach (var item in ListOfItems)
+        {
+            @ItemTemplate(item);
+        }
+    }
+}
+
+@code {
+    [Parameter] public RenderFragment NullList { get; set; }
+    [Parameter] public RenderFragment EmptyList { get; set; }
+
+    [Parameter] public RenderFragment<TItem> ItemTemplate { get; set; }
+
+    [Parameter] public List<TItem> ListOfItems { get; set; }
+}

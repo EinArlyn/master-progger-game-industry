@@ -24,8 +24,10 @@
     private Random rnd;
     private Game oneGameToShow;
 
-    protected override void OnInitialized()
+    protected async override Task OnInitializedAsync()
     {
+        await Task.Delay(2000);
+
         games = new List<Game>()
         {
             new Game()

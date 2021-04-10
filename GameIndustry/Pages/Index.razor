@@ -32,6 +32,9 @@
     private Random rnd;
     private Game oneGameToShow;
 
+    // Step 1
+    //private GameListTable gameList;
+
     protected async override Task OnInitializedAsync()
     {
         //await Task.Delay(2000);
@@ -69,6 +72,7 @@
 
     private void AddNewGame()
     {
+        //gameList.DoSomeThing();
         games.Add(new Game() { Name = "Game for test", Genre = "Test", ReleaseDate = DateTime.Today });
     }
 }

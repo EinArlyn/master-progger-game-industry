@@ -16,6 +16,10 @@
                     <IndividualGame Game="game" IsTable="true" DisplayButtons="displayButtons" DeleteGame="DeleteTheGame" />
                 </ItemTemplate>
             </GenericList>
+
+            <Confirmation @ref="confirmation" onCancel="OnCancel" onConfirm="OnConfirm">
+                <div class="text-danger">Do you wish to delete @gameToBeDeleted.Name?</div>
+            </Confirmation>
         </tbody>
     </table>
 </div>
@@ -27,7 +31,8 @@
 
     private void DeleteTheGame(Game game)
     {
-        Games.Remove(game);
+        gameToBeDeleted = game;
+        confirmation.Show();
     }
 
     /*-----------------------------------------------*/
@@ -50,5 +55,26 @@
     protected override bool ShouldRender()
     {
         return true;
+    }
+
+    //public void DoSomeThing()
+    //{
+    //    // Some crazy logic ...
+    //}
+
+    private Confirmation confirmation;
+    private Game gameToBeDeleted;
+
+    private void OnConfirm()
+    {
+        Games.Remove(gameToBeDeleted);
+        gameToBeDeleted = null;
+        confirmation.Hide();
+    }
+
+    private void OnCancel()
+    {
+        confirmation.Hide();
+        gameToBeDeleted = null;
     }
 }

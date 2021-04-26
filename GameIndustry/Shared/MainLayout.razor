@@ -13,10 +13,23 @@
         </div>
 
         <div class="content px-4">
-            @Body
+            @*<CascadingValue Value="Color" Name="Color">
+                <CascadingValue Value="Size" Name="Size">*@
+            <CascadingValue Value="appStyle">
+                @Body
+            </CascadingValue>
+                @*</CascadingValue>
+            </CascadingValue>*@
 
             @*<span style="color: red">Hello from Layout (body bottom content)</span>*@
             @*<GameIndustry.Pages.Counter />*@
         </div>
     </div>
 </div>
+
+@code {
+    //private string Color = "red";
+    //private string Size = "65px";
+
+    AppStyle appStyle = new();
+}
